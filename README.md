@@ -1,6 +1,10 @@
 # Adaptable office fit-out layouts with floor plan graphs and LLMs
 
-Code and original results for *Exploring adaptable office fit-out layouts using configurable floor plan graphs and large language models* (Johanes, Kocour, Tang and De Wolf, EC3 2026, Corfu).
+[![DOI](https://img.shields.io/badge/DOI-10.35490%2FEC3.2026.237-blue)](https://doi.org/10.35490/EC3.2026.237)
+
+Code and original results for the paper:
+
+> Mikhael Johanes, Simona Kocour, Siyu Tang and Catherine De Wolf (2026). **Exploring Adaptable Office Fit-Out Layouts Using Configurable Floor Plan Graphs and Large Language Models.** *Proceedings of the 2026 European Conference on Computing in Construction*, Corfu, Greece. https://doi.org/10.35490/EC3.2026.237
 
 NSGA-II searches partition layouts for one office floor. For every connected layout, an LLM or a CP-SAT solver assigns a zone to each room under three program scenarios. Layouts are scored on area-ratio error and adjacency rules.
 
@@ -65,6 +69,27 @@ See [rhino/README.md](rhino/README.md) for Rhino and Grasshopper.
 - **`history_all.csv` holds the surviving population of each generation**, not every evaluated layout. Failure rates computed from it may be too low.
 - **Package versions may differ from the original runs.** `environment.yml` records the author's environment in December 2026. Ollama and model versions were not recorded.
 
-## License and citation
+## Citation
 
-No license has been chosen yet. See [CITATION.cff](CITATION.cff) for citation details.
+If you use this code or data, please cite the paper:
+
+```bibtex
+@inproceedings{johanes2026adaptable,
+  title     = {Exploring Adaptable Office Fit-Out Layouts Using Configurable Floor Plan Graphs and Large Language Models},
+  author    = {Johanes, Mikhael and Kocour, Simona and Tang, Siyu and De Wolf, Catherine},
+  booktitle = {Proceedings of the 2026 European Conference on Computing in Construction},
+  series    = {EC3 2026},
+  volume    = {7},
+  year      = {2026},
+  month     = jul,
+  address   = {Corfu, Greece},
+  publisher = {European Council for Computing in Construction},
+  issn      = {2684-1150},
+  doi       = {10.35490/EC3.2026.237},
+  url       = {https://doi.org/10.35490/EC3.2026.237}
+}
+```
+
+## License
+
+Released under the [MIT License](LICENSE).
