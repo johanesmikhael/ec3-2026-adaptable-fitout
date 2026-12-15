@@ -23,9 +23,16 @@ Run all commands from the repository root.
 |---|---|---|---|
 | 1. Tables and figures | `python viz/paper/make_all.py` | Laptop, under a minute | The published values |
 | 2. CP-SAT baseline | `PYTHONPATH=src python -m pymoo_opt.run_optimization_cpsolver -c configs/cpsat.yaml` | Laptop, about 20 minutes | A similar front |
-| 3. LLM runs | `PYTHONPATH=src python -m pymoo_opt.run_optimization_ollama -c configs/phi4_14b.yaml` | [Ollama](https://ollama.com) and GPUs; the originals took 34 to 116 hours | Similar trends (full rerun untested) |
+| 3. LLM runs | `PYTHONPATH=src python -m pymoo_opt.run_optimization_ollama -c configs/phi4_14b.yaml` | [Ollama](https://ollama.com) and a GPU; the originals took 34 to 116 hours on 2 to 3 RTX 4090s | Similar trends (full rerun untested) |
 
-Check the installation with `pytest` (level 1) and `configs/smoke.yaml` (level 2, about 20 seconds). New output goes to `outputs/`, which git ignores. Cluster job examples are in `slurm/`; run `mkdir -p logs` before submitting one.
+Check the installation with `pytest` (level 1) and `configs/smoke.yaml` (level 2, about 20 seconds). New output goes to `outputs/`.
+
+For an LLM run, start Ollama and download the model first. The other models are `deepseek-r1:32b` and `gpt-oss:120b`, each with its own config.
+
+```bash
+ollama serve            # skip if Ollama is already running
+ollama pull phi4:14b    # in a second terminal
+```
 
 ## Paper results
 
