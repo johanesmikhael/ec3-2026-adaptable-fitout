@@ -6,7 +6,9 @@ Code and original results for the paper:
 
 > Mikhael Johanes, Simona Kocour, Siyu Tang and Catherine De Wolf (2026). **Exploring Adaptable Office Fit-Out Layouts Using Configurable Floor Plan Graphs and Large Language Models.** *Proceedings of the 2026 European Conference on Computing in Construction*, Corfu, Greece. https://doi.org/10.35490/EC3.2026.237
 
-NSGA-II searches partition layouts for one office floor. For every connected layout, an LLM or a CP-SAT solver assigns a zone to each room under three program scenarios. Layouts are scored on area-ratio error and adjacency rules.
+Conventional office fit-outs are designed for fixed requirements, which limits their long-term adaptability. This repository contains a workflow that combines configurable floor plan graphs with large language models (LLMs) to explore adaptable office layouts.
+
+Interior space is represented as a graph that encodes geometry, adjacency and accessibility, and is parameterised by binary partition decisions. For each candidate configuration, an LLM assigns a program to every space across three use scenarios. A multi-objective optimisation (NSGA-II) then evaluates the layouts on program area ratios and adjacency rules. A constraint solver (CP-SAT) serves as the baseline for the LLM-based assignment.
 
 ## Setup
 
