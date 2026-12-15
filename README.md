@@ -59,7 +59,7 @@ See [rhino/README.md](rhino/README.md) for Rhino and Grasshopper.
 
 ## Known limitations
 
-- **The original runs had no random seed.** The paper says the seed was fixed, but the saved configurations contain none. Exact reruns are therefore impossible. To seed a new run, add `seed: 42` to its config.
+- **The original runs had no random seed.** The paper says the seed was fixed, but the saved configurations contain none. Exact reruns are therefore impossible. Adding `seed: 42` to a config fixes the starting population but does not make a CP-SAT run repeat exactly.
 - **The CP-SAT baseline roots circulation at the wrong room.** The solver was never given the entrance, so it forced the lowest-numbered room to be circulation. `configs/cpsat.yaml` keeps this behaviour to match the paper. `configs/cpsat_entrance_root.yaml` corrects it and sets a seed.
 - **Only connectivity is a hard constraint in the search.** Rules marked `hard` carry 40% of the rule score, and CP-SAT treats adjacency rules as penalties.
 - **`history_all.csv` holds the surviving population of each generation**, not every evaluated layout. Failure rates computed from it may be too low.
