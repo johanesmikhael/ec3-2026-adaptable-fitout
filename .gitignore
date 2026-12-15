@@ -1,0 +1,15 @@
+outputs/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.DS_Store
+.env
+.env.*
+venv/
+.venv/
+logs/
+*.3dmbak
+*.gh~
+.vscode/
+*.code-workspace

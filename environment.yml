@@ -1,0 +1,21 @@
+name: ec3-2026-adaptable-fitout
+channels:
+  - conda-forge
+dependencies:
+  - python=3.9
+  - pip
+  - pip:
+      - matplotlib==3.9.4
+      - networkx==3.2.1
+      - numpy==2.0.2
+      - ollama==0.6.2
+      - ortools==9.15.6755
+      - pandas==2.3.3
+      - pydantic==2.13.4
+      - pymoo==0.6.1.5
+      - pytest==8.4.2
+      - PyYAML==6.0.3
+      - scikit-learn==1.6.1
+      - scipy==1.13.1
+      - seaborn==0.13.2
+      - shapely==2.0.7

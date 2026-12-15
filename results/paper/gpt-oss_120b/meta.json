@@ -1,0 +1,9 @@
+{
+  "timestamp": "2025-12-07T17:15:41.430743",
+  "n_generations": 100,
+  "pareto_size": 11,
+  "n_objectives": 2,
+  "n_variables": 72,
+  "termination": null,
+  "exec_time_sec": 417453.35832953453
+}

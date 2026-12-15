@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: If you use this repository, please cite the paper below.
+title: "Code and results for: Exploring adaptable office fit-out layouts using configurable floor plan graphs and large language models"
+type: software
+authors: &authors
+  - {family-names: Johanes, given-names: Mikhael}
+  - {family-names: Kocour, given-names: Simona}
+  - {family-names: Tang, given-names: Siyu}
+  - {family-names: De Wolf, given-names: Catherine}
+preferred-citation:
+  type: conference-paper
+  title: Exploring adaptable office fit-out layouts using configurable floor plan graphs and large language models
+  authors: *authors
+  year: 2026
+  collection-title: 2026 European Conference on Computing in Construction
+  conference:
+    name: 2026 European Conference on Computing in Construction
+    city: Corfu
+    country: GR
+    date-start: 2026-07-12
+    date-end: 2026-07-15

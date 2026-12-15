@@ -1,0 +1,197 @@
+filepath  : "data/geom.json"
+outdir    : "outputs/runs/llm"
+# llm_model : "deepseek-r1:32b"
+llm_model : "phi4:14b"
+pop_size: 50
+n_gen: 100
+
+# configurations
+area_ratios:
+  - id: base
+    ratios:
+      WORK: 0.50
+      MEETING: 0.20
+      SUPPORT: 0.10
+      SERVICE: 0.10
+      CIRCULATION: 0.10
+    description: >
+      Default balanced mix of work, meeting, support, service, and circulation areas.
+      Suitable for general-purpose office layouts.
+
+  - id: meeting_heavy
+    ratios:
+      WORK: 0.40
+      MEETING: 0.30
+      SUPPORT: 0.10
+      SERVICE: 0.10
+      CIRCULATION: 0.10
+    description: >
+      Meeting-focused program with higher collaboration demand.
+      Increased MEETING allocation supports workshops, team sessions, and hybrid work.
+
+  - id: work_heavy
+    ratios:
+      WORK: 0.65
+      MEETING: 0.10
+      SUPPORT: 0.10
+      SERVICE: 0.05
+      CIRCULATION: 0.10
+    description: >
+      Workspace-heavy layout optimized for heads-down work and larger individual work zones.
+      Reduced meeting allocation and minimal service areas.
+
+
+
+rules:
+  # ---------------------------------------------------
+  # REQUIRED → hard + hops_within
+  # ---------------------------------------------------
+
+  - id: R_work_on_circ
+    type: hard
+    predicate: hops_within
+    args:
+      from_zone: WORK
+      to_zone: CIRCULATION
+      max_hops: 1
+    description: >
+      WORK nodes must be directly adjacent (within 1 hop) to CIRCULATION.
+      Ensures that workspaces have immediate access to movement corridors.
+
+  - id: R_meet_on_circ
+    type: hard
+    predicate: hops_within
+    args:
+      from_zone: MEETING
+      to_zone: CIRCULATION
+      max_hops: 1
+    description: >
+      MEETING rooms must be directly accessible from CIRCULATION,
+      supporting quick wayfinding and visitor access.
+
+  - id: R_support_on_circ
+    type: hard
+    predicate: hops_within
+    args:
+      from_zone: SUPPORT
+      to_zone: CIRCULATION
+      max_hops: 1
+    description: >
+      SUPPORT nodes (storage, print, pantry) should be directly adjacent
+      to CIRCULATION to enable operational efficiency.
+
+  - id: R_service_on_circ
+    type: hard
+    predicate: hops_within
+    args:
+      from_zone: SERVICE
+      to_zone: CIRCULATION
+      max_hops: 1
+    description: >
+      SERVICE rooms must be next to CIRCULATION for maintenance access
+      and safety compliance.
+
+  # ---------------------------------------------------
+  # STRUCTURAL → zone_connected + no_separator
+  # ---------------------------------------------------
+
+  - id: R_circ_connected
+    type: hard
+    predicate: zone_connected
+    args:
+      zone: CIRCULATION
+    description: >
+      All CIRCULATION nodes must form a single connected network.
+      Prevents fragmented or dead-end corridors.
+
+  - id: R_meet_not_separator
+    type: hard
+    predicate: no_separator
+    args:
+      separator_zone: MEETING
+      terminal_zone: CIRCULATION
+    description: >
+      MEETING rooms must NOT act as separators that break corridor connectivity.
+      Removing any MEETING node should not disconnect the CIRCULATION network.
+
+  # ---------------------------------------------------
+  # FORBIDDEN → hard + hops_exceed
+  # ---------------------------------------------------
+
+  - id: F_meet_service_adj
+    type: hard
+    predicate: hops_exceed
+    args:
+      from_zone: MEETING
+      to_zone: SERVICE
+      max_hops: 1
+    description: >
+      MEETING rooms should NOT be adjacent to SERVICE rooms.
+      Avoids noise, odors, and operational disruption near meeting areas.
+
+  - id: F_work_service_adj
+    type: hard
+    predicate: hops_exceed
+    args:
+      from_zone: WORK
+      to_zone: SERVICE
+      max_hops: 1
+    description: >
+      WORK areas should NOT directly touch SERVICE rooms.
+      Maintains acoustic comfort and hygiene for focused work.
+
+  # ---------------------------------------------------
+  # PREFERRED → soft + hops_near
+  # ---------------------------------------------------
+
+  - id: S_work_meet_near
+    type: soft
+    predicate: hops_near
+    args:
+      from_zone: WORK
+      to_zone: MEETING
+      max_hops: 2
+    weight: 1.0
+    description: >
+      Prefer WORK zones to be near MEETING rooms (within 2 hops),
+      supporting convenient access for collaboration and discussions.
+
+  - id: S_work_support_near
+    type: soft
+    predicate: hops_near
+    args:
+      from_zone: WORK
+      to_zone: SUPPORT
+      max_hops: 2
+    weight: 1.0
+    description: >
+      Prefer WORK zones to be located near SUPPORT amenities such as
+      printers, pantries, or storage to improve daily workflow efficiency.
+
+  - id: S_support_service_near
+    type: soft
+    predicate: hops_near
+    args:
+      from_zone: SUPPORT
+      to_zone: SERVICE
+      max_hops: 2
+    weight: 0.8
+    description: >
+      SUPPORT spaces benefit from proximity to SERVICE rooms (utilities,
+      maintenance), improving backend operations and refilling cycles.
+
+  # ---------------------------------------------------
+  # STRUCTURAL SOFT → path_stays_in_zone 
+  # ---------------------------------------------------
+
+  - id: S_circ_purity
+    type: soft
+    predicate: path_stays_in_zone
+    args:
+      zone: CIRCULATION
+    target_min: 1.0
+    weight: 1.0
+    description: >
+      All CIRCULATION nodes must connect exclusively through other CIRCULATION
+      nodes. Corridors should not route through WORK, MEETING, SUPPORT, or
+      SERVICE zones, preserving clear and uninterrupted navigation paths.
