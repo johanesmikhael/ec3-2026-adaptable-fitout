@@ -27,25 +27,15 @@ Run all commands from the repository root.
 
 Check the installation with `pytest` (level 1) and `configs/smoke.yaml` (level 2, about 20 seconds). New output goes to `outputs/`, which git ignores. Cluster job examples are in `slurm/`; run `mkdir -p logs` before submitting one.
 
-## Where each result comes from
+## Paper results
 
 | Paper | Source |
 |---|---|
-| Tables 1 and 2 (scenarios, rules) | `area_ratios` and `rules` in `configs/*.yaml` |
-| Table 3 (HV, IGD+) | `viz/paper/make_all.py` |
-| Figure 4 (Pareto fronts) | `viz/paper/make_all.py` |
-| Figure 5 (layout complexity) | `viz/paper/make_all.py`; the published figure was restyled by hand |
-| Figure 6 (floor plans) | `viz/paper/fitout_viz_compact_ec3.gh`, then edited by hand |
-| Figures 1 to 3 | Drawn by hand; see the paper |
+| Tables 1 and 2 | `configs/*.yaml` |
+| Table 3, Figures 4 and 5 | `viz/paper/make_all.py` |
+| Figure 6 | `viz/paper/fitout_viz_compact_ec3.gh` |
 
-| Setup | Results | Config |
-|---|---|---|
-| Phi-4 14B | `results/paper/phi4_14b` | `configs/phi4_14b.yaml` |
-| DeepSeek-R1 32B | `results/paper/deepseek-r1_32b` | `configs/deepseek-r1_32b.yaml` |
-| GPT-OSS 120B | `results/paper/gpt-oss_120b` | `configs/gpt-oss_120b.yaml` |
-| CP-SAT | `results/paper/cpsat` | `configs/cpsat.yaml` |
-
-In the code and CSV files, `f1` is the negative rule score and `f2` is the area-ratio error. The paper numbers them the other way round.
+Each run in `results/paper/` has a config of the same name in `configs/`. In the code and CSV files, `f1` is the negative rule score and `f2` is the area-ratio error; the paper numbers them in reverse.
 
 ## Add a visualization
 
