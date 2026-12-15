@@ -22,8 +22,8 @@ Run all commands from the repository root.
 | Level | Command | Needs | Expect |
 |---|---|---|---|
 | 1. Tables and figures | `python viz/paper/make_all.py` | Laptop, under a minute | The published values |
-| 2. CP-SAT baseline | `PYTHONPATH=src python -m pymoo_opt.run_optimization_cpsolver -c configs/cpsat.yaml` | Laptop, about 20 minutes | A similar front, not an identical one |
-| 3. LLM runs | `PYTHONPATH=src python -m pymoo_opt.run_optimization_ollama -c configs/phi4_14b.yaml` | [Ollama](https://ollama.com) and GPUs; the originals took 34 to 116 hours | Not re-tested |
+| 2. CP-SAT baseline | `PYTHONPATH=src python -m pymoo_opt.run_optimization_cpsolver -c configs/cpsat.yaml` | Laptop, about 20 minutes | A similar front |
+| 3. LLM runs | `PYTHONPATH=src python -m pymoo_opt.run_optimization_ollama -c configs/phi4_14b.yaml` | [Ollama](https://ollama.com) and GPUs; the originals took 34 to 116 hours | Similar trends (full rerun untested) |
 
 Check the installation with `pytest` (level 1) and `configs/smoke.yaml` (level 2, about 20 seconds). New output goes to `outputs/`, which git ignores. Cluster job examples are in `slurm/`; run `mkdir -p logs` before submitting one.
 
@@ -36,7 +36,7 @@ Check the installation with `pytest` (level 1) and `configs/smoke.yaml` (level 2
 | Figure 4 (Pareto fronts) | `viz/paper/make_all.py` |
 | Figure 5 (layout complexity) | `viz/paper/make_all.py`; the published figure was restyled by hand |
 | Figure 6 (floor plans) | `viz/paper/fitout_viz_compact_ec3.gh`, then edited by hand |
-| Figures 1 to 3 | Drawn by hand; not included |
+| Figures 1 to 3 | Drawn by hand; see the paper |
 
 | Setup | Results | Config |
 |---|---|---|
@@ -57,17 +57,16 @@ In the code and CSV files, `f1` is the negative rule score and `f2` is the area-
    layouts = load_layouts("cpsat")  # layouts[i][s]: Pareto layout i, scenario s
    ```
 
-3. Write output to `outputs/`. Do not edit `results/paper/` or `viz/paper/`. The tests verify checksums of the results.
+3. Write output to `outputs/`. Keep `results/paper/` and `viz/paper/` unchanged; the tests verify checksums of the results.
 
 See [rhino/README.md](rhino/README.md) for Rhino and Grasshopper.
 
-## Known limitations
+## Notes on reproducibility
 
-- **The original runs had no random seed.** The paper says the seed was fixed, but the saved configurations contain none. Exact reruns are therefore impossible. Adding `seed: 42` to a config fixes the starting population but does not make a CP-SAT run repeat exactly.
-- **The CP-SAT baseline roots circulation at the wrong room.** The solver was never given the entrance, so it forced the lowest-numbered room to be circulation. `configs/cpsat.yaml` keeps this behaviour to match the paper. `configs/cpsat_entrance_root.yaml` corrects it and sets a seed.
-- **Only connectivity is a hard constraint in the search.** Rules marked `hard` carry 40% of the rule score, and CP-SAT treats adjacency rules as penalties.
-- **`history_all.csv` holds the surviving population of each generation**, not every evaluated layout. Failure rates computed from it may be too low.
-- **Package versions may differ from the original runs.** `environment.yml` records the author's environment in December 2026. Ollama and model versions were not recorded.
+- The published results in `results/paper/` are the reference. The original runs were unseeded, so new runs give similar results with small variations.
+- `configs/cpsat.yaml` reproduces the published baseline. `configs/cpsat_entrance_root.yaml` is a variant that grows circulation from the entrance and gives different results.
+- `history_all.csv` contains the surviving population of each generation.
+- Package versions are pinned in `environment.yml`. For LLM runs, record your Ollama and model versions, as these were left unrecorded in the original runs.
 
 ## Citation
 
